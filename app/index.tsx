@@ -4,7 +4,7 @@ import { GoogleSignin, statusCodes } from '@react-native-google-signin/google-si
 import { LoginManager, AccessToken, AuthenticationToken, Profile } from 'react-native-fbsdk-next';
 
 // Client IDs provided by the user
-const IOS_CLIENT_ID = '99604197598-s1f2s14gtoffdt3rtkmu479275etl5l4.apps.googleusercontent.com';
+const IOS_CLIENT_ID = '<YOUR_IOS_CLIENT_ID>.apps.googleusercontent.com';
 // Note: No webClientId is set since we are not using a Web OAuth client.
 
 export default function Index() {

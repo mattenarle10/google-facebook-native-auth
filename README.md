@@ -1,201 +1,134 @@
-# Google Sign-In (Expo SDK 53)
+# Google + Facebook Native Auth (Expo SDK 53)
 
-This repo shows how to get **Google Sign-In working on iOS + Android (simulators)** with Expo SDK 53.
-It’s a repeatable guide you can follow to wire it into your own project.
-
----
-
-## ✅ TODO
-
-* [ ] Integrate Firebase user management (save user in DynamoDB)
-* [x] Add Facebook login alongside Google
-* [ ] Handle logout flow 🔓
-* [ ] Test on both iOS + Android physical devices
-
+Clean template for native Google Sign-In and Facebook Login with Expo Router.
 
 ---
 
-## 🚀 Quick Start
+## What you get
+
+- Native Google Sign-In via `@react-native-google-signin/google-signin`
+- Native Facebook Login via `react-native-fbsdk-next`
+- Example screen with sign-in/out flows and basic error handling
+- iOS/Android config scaffolded with placeholders (no secrets committed)
+
+---
+
+## Prerequisites
+
+- Xcode (iOS), Android Studio (Android), Node 18+
+- Expo CLI: `npm i -g expo`
+
+---
+
+## 1) Clone and install
 
 ```bash
-git clone https://github.com/<your-org>/google-poc.git
-cd google-poc
+git clone https://github.com/<your-org>/<your-repo>.git google-facebook-native-auth
+cd google-facebook-native-auth
 npm install
+```
 
-# requires a dev build (not Expo Go)
+---
+
+## 2) Configure identifiers
+
+Replace placeholders in these files:
+
+- `app.json`
+  - `ios.bundleIdentifier`: `<YOUR_IOS_BUNDLE_ID>`
+  - `android.package`: `<YOUR_ANDROID_PACKAGE>`
+  - `scheme`: a short unique string, e.g. `yourapp`
+  - `plugins["@react-native-google-signin/google-signin"].iosUrlScheme`: `com.googleusercontent.apps.<YOUR_IOS_CLIENT_ID_SUFFIX>`
+- `ios/googlepoc/Info.plist`
+  - URL schemes: `yourapp`, `<YOUR_IOS_BUNDLE_ID>`, `fb<YOUR_FB_APP_ID>`, `com.googleusercontent.apps.<YOUR_IOS_CLIENT_ID_SUFFIX>`
+  - `FacebookAppID`: `<YOUR_FB_APP_ID>`
+- `android/app/src/main/res/values/strings.xml`
+  - `facebook_app_id`: `<YOUR_FB_APP_ID>`
+  - `facebook_client_token`: `<YOUR_FB_CLIENT_TOKEN>`
+- `android/app/build.gradle`
+  - `namespace` and `applicationId`: `<YOUR_ANDROID_PACKAGE>`
+- `app/index.tsx`
+  - `IOS_CLIENT_ID`: `<YOUR_IOS_CLIENT_ID>.apps.googleusercontent.com`
+
+---
+
+## 3) Create OAuth clients
+
+Google Cloud Console → Credentials
+
+- iOS OAuth client: Bundle ID = `<YOUR_IOS_BUNDLE_ID>`
+- Android OAuth client: Package = `<YOUR_ANDROID_PACKAGE>` and SHA-1 from debug keystore:
+
+```bash
+keytool -list -v \
+  -keystore ~/.android/debug.keystore \
+  -alias androiddebugkey \
+  -storepass android -keypass android
+```
+
+Keep the iOS Client ID and iOS URL scheme suffix handy.
+
+Meta for Developers (Facebook)
+
+- Create app (Consumer) → Add product "Facebook Login"
+- iOS: set Bundle ID = `<YOUR_IOS_BUNDLE_ID>`
+- Android: set Package = `<YOUR_ANDROID_PACKAGE>`, Default Activity = `<YOUR_ANDROID_PACKAGE>.MainActivity`
+- Get App ID and Client Token
+- Add Testers and keep app in Development while testing
+
+---
+
+## 4) Install native SDKs
+
+```bash
+npm install @react-native-google-signin/google-signin react-native-fbsdk-next
+npx pod-install
+```
+
+---
+
+## 5) Run dev builds
+
+Dev client required (not Expo Go):
+
+```bash
 npm run ios
 npm run android
 ```
 
-IDs used in this repo (replace with your own):
-
-* iOS Bundle ID: `<YOUR_IOS_BUNDLE_ID>`
-* Android Package: `<YOUR_ANDROID_PACKAGE>`
-* Scheme: `<YOUR_URL_SCHEME>`
-
----
-
-## 1️⃣ Google Cloud Console Setup
-
-1. Go to Google Cloud Console → Credentials
-
-2. Create OAuth client IDs:
-
-   * iOS → Bundle ID `<YOUR_IOS_BUNDLE_ID>`
-   * Android → Package `<YOUR_ANDROID_PACKAGE>` + SHA-1 from your debug keystore:
-
-     ```bash
-     keytool -list -v \
-       -keystore ~/.android/debug.keystore \
-       -alias androiddebugkey \
-       -storepass android -keypass android
-     ```
-
-3. Keep the client IDs handy
-
----
-
-## 2️⃣ Native Google Sign-In (Recommended)
+If Android emulator can’t reach Metro:
 
 ```bash
-npm install @react-native-google-signin/google-signin
+npx expo start -c
+adb reverse tcp:8081 tcp:8081
 ```
 
-Add plugin in `app.json`:
+---
 
-```json
-{
-  "expo": {
-    "scheme": "<YOUR_URL_SCHEME>",
-    "ios": { "bundleIdentifier": "<YOUR_IOS_BUNDLE_ID>" },
-    "android": { "package": "<YOUR_ANDROID_PACKAGE>" },
-    "plugins": [
-      [
-        "@react-native-google-signin/google-signin",
-        { "iosUrlScheme": "com.googleusercontent.apps.<YOUR_IOS_CLIENT_ID_SUFFIX>" }
-      ]
-    ]
-  }
-}
-```
+## Minimal usage in code
 
-Minimal usage:
+Google Sign-In
 
 ```tsx
 import { useEffect } from 'react';
 import { Button, Platform } from 'react-native';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 
-export default function SignInButton() {
+export function GoogleButton() {
   useEffect(() => {
-    GoogleSignin.configure({
-      iosClientId: '<YOUR_IOS_CLIENT_ID>.apps.googleusercontent.com',
-    });
+    GoogleSignin.configure({ iosClientId: '<YOUR_IOS_CLIENT_ID>.apps.googleusercontent.com' });
   }, []);
 
   const onPress = async () => {
-    if (Platform.OS === 'android') {
-      await GoogleSignin.hasPlayServices();
-    }
-    const user = await GoogleSignin.signIn();
-    const tokens = await GoogleSignin.getTokens();
-    console.log(user, tokens);
+    if (Platform.OS === 'android') await GoogleSignin.hasPlayServices();
+    await GoogleSignin.signIn();
   };
 
-  return <Button title="🔑 Sign in with Google" onPress={onPress} />;
+  return <Button title="Sign in with Google" onPress={onPress} />;
 }
 ```
 
----
-
-## 3️⃣ Facebook Login (Native SDK)
-
-Install and configure the native Facebook SDK.
-
-```bash
-npm install react-native-fbsdk-next
-npx pod-install
-```
-
-Add plugin in `app.json`:
-
-```json
-{
-  "expo": {
-    "plugins": [
-      [
-        "react-native-fbsdk-next",
-        { "appID": "<your_app_id>", "displayName": "<your_display_name>" }
-      ]
-    ]
-  }
-}
-```
-
-Meta (Facebook) console setup:
-- Create app (Type: Consumer) and add product "Facebook Login".
-- Settings → Basic → Add platform → iOS → Bundle ID `com.mattenarle10.googlepoc`.
-- Settings → Basic → Add platform → Android →
-  - Package: `com.mattenarle10.googlepoc`
-  - Default Activity: `com.mattenarle10.googlepoc.MainActivity`
-  - Key hash (debug): run:
-
-    ```bash
-    keytool -exportcert -alias androiddebugkey -keystore ~/.android/debug.keystore \
-      -storepass android -keypass android | openssl sha1 -binary | openssl base64
-    ```
-
-- Roles → add Testers and have them accept the invite.
-- Keep app in Development mode while testing.
-
-Client OAuth settings (Facebook Login → Settings):
-- Client OAuth Login: ON
-- Web OAuth Login: ON
-- Enforce HTTPS: ON
-- Use Strict Mode: ON
-- Embedded Browser OAuth Login: OFF
-- Valid OAuth Redirect URIs: leave empty for native iOS/Android
-
-Android-specific required config:
-- Add to `android/app/src/main/res/values/strings.xml`:
-
-  ```xml
-  <string name="facebook_app_id"><YOUR_FB_APP_ID></string>
-  <string name="fb_login_protocol_scheme">fb<YOUR_FB_APP_ID></string>
-  <string name="facebook_client_token"><YOUR_CLIENT_TOKEN></string>
-  ```
-
-- Ensure `android/app/src/main/AndroidManifest.xml` contains:
-
-  ```xml
-  <meta-data android:name="com.facebook.sdk.ApplicationId" android:value="@string/facebook_app_id"/>
-  <meta-data android:name="com.facebook.sdk.ApplicationName" android:value="google-poc"/>
-  <meta-data android:name="com.facebook.sdk.ClientToken" android:value="@string/facebook_client_token"/>
-  <meta-data android:name="com.facebook.sdk.AutoInitEnabled" android:value="true"/>
-  <activity android:name="com.facebook.FacebookActivity"/>
-  <activity android:name="com.facebook.CustomTabActivity" android:exported="true">
-    <intent-filter>
-      <action android:name="android.intent.action.VIEW"/>
-      <category android:name="android.intent.category.DEFAULT"/>
-      <category android:name="android.intent.category.BROWSABLE"/>
-      <data android:scheme="@string/fb_login_protocol_scheme"/>
-    </intent-filter>
-  </activity>
-  ```
-
-Notes:
-- For Android emulator, ensure Metro is reachable:
-  - Run `npx expo start -c` then `adb reverse tcp:8081 tcp:8081` (or open with `10.0.2.2` host).
-- If you see "Failed to auto initialize the Facebook SDK" or "The SDK has not been initialized":
-  - Provide a valid Client Token and set `com.facebook.sdk.AutoInitEnabled` to `true`.
-
-Limited Login on iOS:
-- If the sheet shows `limited.facebook.com` and granted perms contain `openid`, it’s Limited Login.
-- Limited Login will not issue a normal Graph access token — `/me` email may be unavailable.
-- Our code requests classic login via `LoginManager.logInWithPermissions(['public_profile','email'], 'enabled')` and falls back to a minimal profile if Limited Login is encountered.
-- Ensure your tester taps "Edit access" and keeps Email enabled.
-
-Minimal usage in code:
+Facebook Login
 
 ```ts
 import { LoginManager, AccessToken } from 'react-native-fbsdk-next';
@@ -212,50 +145,19 @@ if (!res.isCancelled) {
 
 ---
 
-## 4️⃣ Firebase Integration
+## Notes and troubleshooting
 
-If you want Firebase Auth:
-
-```bash
-npm install @react-native-firebase/app @react-native-firebase/auth
-```
-
-Add `google-services.json` + `GoogleService-Info.plist`, then:
-
-```ts
-import auth from '@react-native-firebase/auth';
-
-const { idToken } = await GoogleSignin.getTokens();
-const cred = auth.GoogleAuthProvider.credential(idToken);
-await auth().signInWithCredential(cred);
-```
-
-Facebook → Firebase credential:
-
-```ts
-import auth from '@react-native-firebase/auth';
-import { AccessToken } from 'react-native-fbsdk-next';
-
-const data = await AccessToken.getCurrentAccessToken();
-if (data?.accessToken) {
-  const fbCred = auth.FacebookAuthProvider.credential(data.accessToken);
-  await auth().signInWithCredential(fbCred);
-}
-```
+- Rebuild after changing native config (`app.json`, Info.plist, Android files)
+- iOS sheet closes instantly → wrong/missing `iosUrlScheme`
+- Android Google `DEVELOPER_ERROR` → bad SHA-1 in Google Console
+- Facebook SDK init errors → ensure Client Token and AutoInit enabled
 
 ---
 
-## Troubleshooting
+## Security
 
-* iOS closes instantly → wrong/missing `iosUrlScheme`
-* Android `DEVELOPER_ERROR` (Google) → wrong SHA-1 in GCP
-* Android dev build closes at splash → Metro not reachable; run `npx expo start -c` and `adb reverse tcp:8081 tcp:8081`
-* Facebook: "Failed to auto initialize the Facebook SDK" / "SDK has not been initialized" → add Client Token and set `com.facebook.sdk.AutoInitEnabled=true`
-* After changing `app.json` or native config → rebuild dev client
+- Do not commit client secrets, keystores, or plist/json with real IDs
+- `.gitignore` covers: `client_secret*.json`, `client_*.plist`, `android/app/debug.keystore`, `.env*.local`
 
 ---
 
-## References
-
-* [Expo: Google Auth](https://docs.expo.dev/guides/google-authentication/)
-* [Google Sign-In Docs](https://react-native-google-signin.github.io/docs/setting-up/expo)

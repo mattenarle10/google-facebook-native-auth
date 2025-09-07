@@ -1,4 +1,4 @@
-package com.mattenarle10.googlepoc
+package <YOUR_ANDROID_PACKAGE>
 import expo.modules.splashscreen.SplashScreenManager
 
 import android.os.Build

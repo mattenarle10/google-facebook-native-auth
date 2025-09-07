@@ -376,7 +376,7 @@
 					"-lc++",
 				);
 				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_DEBUG";
-				PRODUCT_BUNDLE_IDENTIFIER = com.mattenarle10.googlepoc;
+				PRODUCT_BUNDLE_IDENTIFIER = <YOUR_IOS_BUNDLE_ID>;
 				PRODUCT_NAME = googlepoc;
 				SWIFT_OBJC_BRIDGING_HEADER = "googlepoc/googlepoc-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -407,7 +407,7 @@
 					"-lc++",
 				);
 				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
-				PRODUCT_BUNDLE_IDENTIFIER = com.mattenarle10.googlepoc;
+				PRODUCT_BUNDLE_IDENTIFIER = <YOUR_IOS_BUNDLE_ID>;
 				PRODUCT_NAME = googlepoc;
 				SWIFT_OBJC_BRIDGING_HEADER = "googlepoc/googlepoc-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;

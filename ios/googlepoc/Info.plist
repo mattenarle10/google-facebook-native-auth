@@ -27,20 +27,20 @@
       <dict>
         <key>CFBundleURLSchemes</key>
         <array>
-          <string>googlepoc</string>
-          <string>com.mattenarle10.googlepoc</string>
+          <string>yourapp</string>
+          <string><YOUR_IOS_BUNDLE_ID></string>
         </array>
       </dict>
       <dict>
         <key>CFBundleURLSchemes</key>
         <array>
-          <string>fb665093319951061</string>
+          <string>fb<YOUR_FB_APP_ID></string>
         </array>
       </dict>
       <dict>
         <key>CFBundleURLSchemes</key>
         <array>
-          <string>com.googleusercontent.apps.99604197598-s1f2s14gtoffdt3rtkmu479275etl5l4</string>
+          <string>com.googleusercontent.apps.<YOUR_IOS_CLIENT_ID_SUFFIX></string>
         </array>
       </dict>
     </array>
@@ -49,13 +49,13 @@
     <key>FacebookAdvertiserIDCollectionEnabled</key>
     <false/>
     <key>FacebookAppID</key>
-    <string>665093319951061</string>
+    <string><YOUR_FB_APP_ID></string>
     <key>FacebookAutoInitEnabled</key>
     <false/>
     <key>FacebookAutoLogAppEventsEnabled</key>
     <false/>
     <key>FacebookDisplayName</key>
-    <string>google-poc</string>
+    <string>google-facebook-native-auth</string>
     <key>LSApplicationQueriesSchemes</key>
     <array>
       <string>fbapi</string>

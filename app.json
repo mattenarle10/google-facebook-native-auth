@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "google-poc",
-    "slug": "google-poc",
+    "name": "google-facebook-native-auth",
+    "slug": "google-facebook-native-auth",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "googlepoc",
+    "scheme": "yourapp",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": false,
     "splash": {
@@ -15,7 +15,7 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.mattenarle10.googlepoc"
+      "bundleIdentifier": "<YOUR_IOS_BUNDLE_ID>"
     },
     "android": {
       "adaptiveIcon": {
@@ -23,7 +23,7 @@
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "package": "com.mattenarle10.googlepoc"
+      "package": "<YOUR_ANDROID_PACKAGE>"
     },
     "web": {
       "bundler": "metro",
@@ -35,14 +35,14 @@
       [
         "@react-native-google-signin/google-signin",
         {
-          "iosUrlScheme": "com.googleusercontent.apps.99604197598-s1f2s14gtoffdt3rtkmu479275etl5l4"
+          "iosUrlScheme": "com.googleusercontent.apps.<YOUR_IOS_CLIENT_ID_SUFFIX>"
         }
       ],
       [
         "react-native-fbsdk-next",
         {
-          "appID": "665093319951061",
-          "displayName": "google-poc"
+          "appID": "<YOUR_FB_APP_ID>",
+          "displayName": "google-facebook-native-auth"
         }
       ]
     ],

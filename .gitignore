@@ -39,3 +39,4 @@ yarn-error.*
 # Google OAuth client files (do not commit secrets)
 client_secret*.json
 client_*.plist
+android/app/debug.keystore
